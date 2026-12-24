@@ -1,4 +1,4 @@
-# TAB5 便携串口监视器 / Tab5 Serial Monitor
+# TAB5 便携串口监视器
 
 ## 界面预览
 
@@ -19,12 +19,6 @@
 | GND | GND |
 
 > **只接 3.3 V TTL 电平。** 不要直接连接 RS-232（±12 V）或 5 V 串口；否则会损坏 ESP32-P4。GPIO53/54 同时是 I²C 信号，板上有上拉电阻，用作 UART 没有问题，但不要再把这两个引脚当 I²C 使用。
-
-## English Overview
-
-**Tab5 Serial Monitor** is an open-source serial monitor firmware for the **M5Stack Tab5 (ESP32-P4NRW32)**. It provides a 1280×720 LVGL terminal with a dark theme, UART1 on GPIO53/GPIO54, baud rates from 9600 bps to 2 Mbps, ASCII and HEX display modes, timestamps, selectable terminal font sizes (16/20/24 px), ESP-IDF-style log-level coloring, adjustable backlight brightness, RX8130 RTC/SNTP timekeeping, and optional Wi-Fi configuration with credentials stored in NVS.
-
-The terminal's built-in CJK font supports UTF-8 and **Chinese text** out of the box; the on-device UI is also in Chinese. The project code is licensed under GPL-3.0. See the sections below for hardware details, build steps, and the ESP-Hosted power-sequence patch.
 
 ## 功能
 
