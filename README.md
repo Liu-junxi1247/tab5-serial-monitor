@@ -2,13 +2,13 @@
 
 基于 **M5Stack Tab5（ESP32-P4NRW32）** 的便携串口监视器固件。屏幕使用板载 **ST7123** 5 英寸 MIPI-DSI 面板，界面使用 **LVGL 8.4** 和中文点阵字体，串口固定映射为：
 
-| 信号 | ESP32-P4 GPIO | Tab5 PORT.A |
-| --- | --- | --- |
-| UART1 RX | **GPIO53** | J11 第 3 脚 |
-| UART1 TX | **GPIO54** | J11 第 4 脚 |
-| GND | GND | J11 的 GND 脚 |
+| 信号 | ESP32-P4 GPIO |
+| --- | --- |
+| UART1 RX | **GPIO53** |
+| UART1 TX | **GPIO54** |
+| GND | GND |
 
-> **只接 3.3 V TTL 电平。** 不要直接连接 RS-232（±12 V）或 5 V 串口；否则会损坏 ESP32-P4。GPIO53/54 同时是 PORT.A 的 I²C 信号，板上有上拉电阻，用作 UART 没有问题，但不要再把该端口当 I²C 使用。
+> **只接 3.3 V TTL 电平。** 不要直接连接 RS-232（±12 V）或 5 V 串口；否则会损坏 ESP32-P4。GPIO53/54 同时是 I²C 信号，板上有上拉电阻，用作 UART 没有问题，但不要再把这两个引脚当 I²C 使用。
 
 ## 功能
 
@@ -39,7 +39,7 @@
 - **显示复位**：PI4IOE5V6408 I/O 扩展器（I²C 0x43）的 bit4，不是普通 GPIO。
 - **背光**：GPIO22，LEDC PWM，44.1 kHz。
 - **触摸**：ST7123 的 TDDI 触摸，I²C 0x55，SDA=GPIO31、SCL=GPIO32、INT=GPIO23；触摸复位由 I/O 扩展器的 bit5 控制。
-- **串口**：GPIO53/54 从 PORT.A 的 J11 引出。
+- **串口**：GPIO53/54。
 - **RTC**：RX8130，I²C 0x32（与触摸共用 GPIO31/32 总线），内部保存 UTC。
 - **Wi‑Fi**：板载 ESP32-C6 协处理器，通过 ESP-Hosted SDIO Slot 1 连接（CLK 12、CMD 13、D0 11、D1 10、D2 9、D3 8、复位 15）。
 
