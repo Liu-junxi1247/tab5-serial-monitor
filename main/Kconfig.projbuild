@@ -1,0 +1,19 @@
+menu "Tab5 application"
+
+# ESP-IDF 5.5.2's Kconfig generator asks for these component-manager
+# manifest flags when the optional USB transports are not installed.
+# SDIO transport does not use them; define them as disabled so the
+# generated sdkconfig stays complete.
+config ESP_HOSTED_HOST_USB_CDC_ACM_MANIFEST
+    bool "ESP-Hosted USB CDC ACM manifest (unused on Tab5)"
+    default n
+
+config ESP_HOSTED_HOST_USB_CHERRYUSB_MANIFEST
+    bool "ESP-Hosted USB CherryUSB manifest (unused on Tab5)"
+    default n
+
+config ESP_HOSTED_HOST_USB_RNDIS_MANIFEST
+    bool "ESP-Hosted USB RNDIS manifest (unused on Tab5)"
+    default n
+
+endmenu

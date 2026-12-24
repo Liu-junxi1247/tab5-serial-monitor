@@ -1,0 +1,10 @@
+# Tab5 16 MB Flash 分区表
+# nvs：保存 WiFi/校准等键值数据（本项目暂未使用，但保留标准布局）
+# phy_init：射频校准数据
+# factory：应用镜像，8 MB，足够容纳 LVGL + 字体
+# storage：剩余 7 MB SPIFFS，预留给日志/配置持久化
+# Name,   Type, SubType, Offset,   Size,  Flags
+nvs,      data, nvs,     0x9000,   0x6000,
+phy_init, data, phy,     0xf000,   0x1000,
+factory,  app,  factory, 0x10000,  8M,
+storage,  data, spiffs,  0x810000, 7M,

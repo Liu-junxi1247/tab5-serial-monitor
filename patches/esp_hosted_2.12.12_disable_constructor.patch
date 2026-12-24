@@ -1,0 +1,33 @@
+--- a/managed_components/espressif__esp_hosted/host/port/esp/freertos/src/port_esp_hosted_host_init.c
++++ b/managed_components/espressif__esp_hosted/host/port/esp/freertos/src/port_esp_hosted_host_init.c
+@@ -11,17 +11,24 @@
+ 
+ #include "esp_private/startup_internal.h"
+ 
+-DEFINE_LOG_TAG(host_init);
++/* DEFINE_LOG_TAG(host_init); */
+ 
+-//ESP_SYSTEM_INIT_FN(esp_hosted_host_init, BIT(0), 120)
++/*
++ * Tab5 的 WLAN_PWR_EN 由 PI4IO2 bit7 控制，必须在 board_init() 之后才上电。
++ * 原组件的 constructor 会在 app_main 之前初始化 C6，此时 Wi-Fi 电源还没打开，
++ * SDIO 会以 send_op_cond 0x107 失败。这里禁用自动构造，由应用在板级初始化
++ * 完成后显式调用 esp_hosted_init()（time_service_init_network 中）。
++ */
++#if 0
+ static void __attribute__((constructor)) esp_hosted_host_init(void)
+ {
+-	ESP_LOGI(TAG, "ESP Hosted : Host chip_ip[%d]", CONFIG_IDF_FIRMWARE_CHIP_ID);
+-	ESP_ERROR_CHECK(esp_hosted_init());
++    ESP_LOGI(TAG, "ESP Hosted : Host chip_ip[%d]", CONFIG_IDF_FIRMWARE_CHIP_ID);
++    ESP_ERROR_CHECK(esp_hosted_init());
+ }
+ 
+ static void __attribute__((destructor)) esp_hosted_host_deinit(void)
+ {
+-	ESP_LOGI(TAG, "ESP Hosted deinit");
+-	esp_hosted_deinit();
++    ESP_LOGI(TAG, "ESP Hosted deinit");
++    esp_hosted_deinit();
+ }
++#endif

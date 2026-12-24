@@ -1,0 +1,5 @@
+## App dependencies for Tab5 Wi-Fi (ESP32-C6 via ESP-Hosted SDIO).
+dependencies:
+  idf: ">=5.5.0"
+  espressif/esp_hosted: "2.12.12"
+  espressif/esp_wifi_remote: "1.6.4"
