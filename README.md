@@ -6,8 +6,6 @@
 | --- | --- |
 | ![串口监视器界面](docs/screenshots/monitor.png) | ![设置界面](docs/screenshots/settings.png) |
 
-> 两张图都是真机 LVGL 画面渲染结果。监视器中的日志为示例数据；设置页的 WiFi 名称已脱敏为 `ExampleWiFi`。
-
 ## 中文简介
 
 基于 **M5Stack Tab5（ESP32-P4NRW32）** 的便携串口监视器固件。屏幕使用板载 **ST7123** 5 英寸 MIPI-DSI 面板，界面使用 **LVGL 8.4** 和中文点阵字体。串口终端内置常用中文字库，支持 UTF-8 中文日志显示；设备界面本身也使用中文。
